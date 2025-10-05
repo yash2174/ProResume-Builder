@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder - Choose Template</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <!-- Logo -->
+        <a href="#" class="text-2xl font-bold text-blue-600">ProResume</a>
+
+        <!-- Desktop Menu -->
+       
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-200">
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">AI Analyzer</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">Explore Resume by Domain</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">ATS Score Checker</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-blue-50 py-16">
+    <div class="max-w-7xl mx-auto text-center px-4">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Build Your Professional Resume Instantly</h1>
+      <p class="text-gray-600 text-lg mb-6">Choose from beautifully designed templates and create a resume that stands out to recruiters.</p>
+      <a href="#templates" class="bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-500 transition">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Resume Templates Section -->
+<section id="templates" class="py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Choose Your Resume Template</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Template 1: Classic Minimal -->
+      <div class="bg-white shadow-lg rounded-lg p-4 text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-xl font-semibold mb-2">Classic Minimal</h3>
+        <img src="screenshots/classic.jpeg" alt="Classic Minimal Preview" class="h-40 w-full object-cover rounded mb-2"/>
+        <a href="classic.html" class="block bg-gray-800 text-white py-2 rounded hover:bg-gray-700 transition">Use This Template</a>
+      </div>
+
+      <!-- Template 2: Modern Yellow Accent -->
+      <div class="bg-white shadow-lg rounded-lg p-4 text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-xl font-semibold mb-2">Modern Yellow Accent</h3>
+        <img src="screenshots/modern.jpeg" alt="Modern Yellow Preview" class="h-40 w-full object-cover rounded mb-2"/>
+        <a href="modern.html" class="block bg-yellow-500 text-white py-2 rounded hover:bg-yellow-400 transition">Use This Template</a>
+      </div>
+
+      <!-- Template 3: Corporate -->
+      <div class="bg-white shadow-lg rounded-lg p-4 text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-xl font-semibold mb-2">Corporate</h3>
+        <img src="screenshots/corporate.jpeg" alt="Corporate Preview" class="h-40 w-full object-cover rounded mb-2"/>
+        <a href="corporate.html" class="block bg-blue-600 text-white py-2 rounded hover:bg-blue-500 transition">Use This Template</a>
+      </div>
+
+      <!-- Template 4: Creative -->
+      <div class="bg-white shadow-lg rounded-lg p-4 text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-xl font-semibold mb-2">Creative</h3>
+        <img src="screenshots/creative.jpeg" alt="Creative Preview" class="h-40 w-full object-cover rounded mb-2"/>
+        <a href="creative.html" class="block bg-teal-600 text-white py-2 rounded hover:bg-teal-500 transition">Use This Template</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Mobile Menu Toggle Script -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

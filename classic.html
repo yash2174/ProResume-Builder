@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Classic Minimal Resume</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+   #resume {
+    width: 210mm;  /* A4 width */
+    min-height: 297mm; /* A4 height */
+  }
+
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  #referencesSection ul,
+  #referencesSection p {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .remove-btn { display: inline-block; }
+  @media print { .remove-btn { display: none !important; } }
+</style>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+
+  <!-- Form Section -->
+  <div class="lg:w-1/3 bg-white shadow-lg rounded-lg p-6 sticky top-6 h-[calc(100vh-48px)] overflow-auto">
+    <h2 class="text-2xl font-bold mb-4">Fill Your Details</h2>
+    <div class="space-y-3">
+      <input type="text" id="nameInput" placeholder="Full Name" class="w-full p-2 border rounded"/>
+      <input type="email" id="emailInput" placeholder="Email" class="w-full p-2 border rounded"/>
+      <input type="text" id="phoneInput" placeholder="Phone" class="w-full p-2 border rounded"/>
+      <input type="text" id="linkedinInput" placeholder="LinkedIn URL" class="w-full p-2 border rounded"/>
+      <input type="text" id="githubInput" placeholder="GitHub URL" class="w-full p-2 border rounded"/>
+      <textarea id="summaryInput" placeholder="Professional Summary" class="w-full p-2 border rounded"></textarea>
+      <textarea id="educationInput" placeholder="Education Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="experienceInput" placeholder="Experience Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="projectsInput" placeholder="Projects Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="skillsInput" placeholder="Skills" class="w-full p-2 border rounded"></textarea>
+      <textarea id="achievementsInput" placeholder="Achievements / Certifications" class="w-full p-2 border rounded"></textarea>
+      <textarea id="languagesInput" placeholder="Languages" class="w-full p-2 border rounded"></textarea>
+      <textarea id="hobbiesInput" placeholder="Hobbies / Interests" class="w-full p-2 border rounded"></textarea>
+      <textarea id="referencesInput" placeholder="References" class="w-full p-2 border rounded"></textarea>
+
+      <h3 class="mt-4 font-semibold">Add New Section</h3>
+      <input type="text" id="newSectionTitle" placeholder="Section Title" class="w-full p-2 border rounded"/>
+      <textarea id="newSectionContent" placeholder="Section Content" class="w-full p-2 border rounded"></textarea>
+      <button onclick="addNewSection()" class="mt-2 w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-500">Add Section</button>
+
+      <button onclick="resetSections()" class="mt-3 w-full bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Reset Sections</button>
+      <button onclick="downloadPDF()" class="mt-2 w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500">Download PDF</button>
+    </div>
+  </div>
+
+  <!-- Resume Preview Section -->
+  <div class="lg:w-2/3 bg-white shadow-lg rounded-lg p-8 overflow-auto">
+    <div id="resume">
+
+      <!-- Header -->
+      <div class="text-center border-b pb-6">
+        <h1 class="text-3xl font-bold text-gray-800" id="nameOutput">John Doe</h1>
+        <p class="text-gray-600">
+          <span id="emailOutput">john.doe@example.com</span> | 
+          <span id="phoneOutput">+91 9876543210</span>
+        </p>
+        <p class="text-blue-600">
+          <a href="#" id="linkedinOutput">linkedin.com/in/johndoe</a> | 
+          <a href="#" id="githubOutput">github.com/johndoe</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Initial Sections
+  const sectionsData = [
+    {id:'summarySection', title:'Professional Summary', output:'summaryOutput', content:'Passionate Full Stack Web Developer with experience in designing, developing, and maintaining web applications. Skilled in JavaScript, React, Node.js, PostgreSQL, Tailwind CSS, and AWS. Adept at working in cross-functional teams and delivering high-quality solutions on time.'},
+    {id:'educationSection', title:'Education', output:'educationOutput', content:`<ul class="list-disc pl-5 text-gray-700 mt-2">
+      <li>B.Tech in Computer Science - XYZ University (2020 - 2024), GPA: 9.2/10</li>
+      <li>12th Grade - ABC Junior College (2018 - 2020), Percentage: 92%</li>
+      <li>10th Grade - DEF High School (2016 - 2018), Percentage: 95%</li>
+    </ul>`},
+    {id:'experienceSection', title:'Experience', output:'experienceOutput', content:`<div class="mt-2 space-y-4">
+      <div>
+        <h3 class="font-semibold text-gray-800">Software Engineer Intern – ABC Corp</h3>
+        <p class="text-gray-600 text-sm">Jan 2023 – Jul 2023</p>
+        <ul class="list-disc pl-5 text-gray-700 text-sm mt-1">
+          <li>Developed a real-time chat application using React and Node.js.</li>
+          <li>Optimized SQL queries, improving backend performance by 30%.</li>
+          <li>Implemented authentication and role-based access control.</li>
+          <li>Collaborated with QA team to fix bugs and ensure high reliability.</li>
+        </ul>
+      </div>
+    </div>`},
+    {id:'projectsSection', title:'Projects', output:'projectsOutput', content:`<ul class="list-disc pl-5 text-gray-700 mt-2">
+      <li><strong>Resume Builder App</strong> – Web application to create professional resumes. <a href="#" class="text-blue-600">GitHub</a></li>
+    </ul>`},
+    {id:'skillsSection', title:'Skills', output:'skillsOutput', content:'JavaScript, React, Node.js, Express.js, PostgreSQL, Tailwind CSS, AWS, Git, Docker, HTML, CSS, REST APIs, Agile Methodology'},
+    {id:'achievementsSection', title:'Achievements & Certifications', output:'achievementsOutput', content:`<ul class="list-disc pl-5 text-gray-700 mt-2">
+      <li>AWS Cloud Practitioner Certified</li>
+      <li>1st Place – Coding Hackathon at XYZ University</li>
+    </ul>`},
+    {id:'languagesSection', title:'Languages', output:'languagesOutput', content:'English (Fluent), Hindi (Native), French (Intermediate)'},
+    {id:'hobbiesSection', title:'Hobbies & Interests', output:'hobbiesOutput', content:'Reading tech blogs, Traveling, Chess, Photography, Open-source contribution'},
+    {id:'referencesSection', title:'References', output:'referencesOutput', content:'Available upon request'}
+  ];
+
+  // Render Sections
+  const resumeDiv = document.getElementById('resume');
+  function renderSections(){
+    sectionsData.forEach(sec=>{
+      if(document.getElementById(sec.id)) return;
+      const section = document.createElement('section');
+      section.className = 'mt-6';
+      section.id = sec.id;
+      section.innerHTML = `
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-gray-700 border-b pb-1">${sec.title}</h2>
+          <button onclick="removeSection('${sec.id}')" class="text-red-500 hover:text-red-700 text-sm remove-btn">Remove</button>
+        </div>
+        <div class="mt-2" id="${sec.output}">${sec.content}</div>
+      `;
+      resumeDiv.appendChild(section);
+    });
+  }
+  renderSections();
+
+  // Live preview
+  const inputs = [
+    "nameInput","emailInput","phoneInput","linkedinInput","githubInput","summaryInput",
+    "educationInput","experienceInput","projectsInput","skillsInput","achievementsInput",
+    "languagesInput","hobbiesInput","referencesInput"
+  ];
+  inputs.forEach(id=>{
+    const input = document.getElementById(id);
+    input.addEventListener("input", ()=>{
+      const outputId = id.replace("Input","Output");
+      const output = document.getElementById(outputId);
+      if(!output) return;
+      if(["educationOutput","experienceOutput","projectsOutput","achievementsOutput"].includes(outputId)){
+        output.innerHTML = input.value ? input.value.replace(/\n/g,"<br>") : output.innerHTML;
+      } else {
+        output.innerText = input.value || output.innerText;
+      }
+    });
+  });
+
+  // Remove Section
+  function removeSection(id){
+    const section = document.getElementById(id);
+    if(section) section.remove();
+  }
+
+  // Reset Sections
+  function resetSections(){
+    document.querySelectorAll('section').forEach(sec=>sec.remove());
+    renderSections();
+  }
+
+  // Add Section dynamically
+  function addNewSection(){
+    const title = document.getElementById('newSectionTitle').value.trim();
+    const content = document.getElementById('newSectionContent').value.trim();
+    if(!title || !content) return alert('Enter both title and content');
+    const id = 'customSection' + Date.now();
+    const outputId = 'customOutput' + Date.now();
+    const section = document.createElement('section');
+    section.className = 'mt-6';
+    section.id = id;
+    section.innerHTML = `
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-semibold text-gray-700 border-b pb-1">${title}</h2>
+        <button onclick="removeSection('${id}')" class="text-red-500 hover:text-red-700 text-sm remove-btn">Remove</button>
+      </div>
+      <div class="mt-2" id="${outputId}">${content.replace(/\n/g,"<br>")}</div>
+    `;
+    resumeDiv.appendChild(section);
+    document.getElementById('newSectionTitle').value = '';
+    document.getElementById('newSectionContent').value = '';
+  }
+
+  // Download PDF
+  function downloadPDF() {
+  const resumeDiv = document.getElementById("resume"); // get the resume container
+  const removeButtons = document.querySelectorAll('.remove-btn');
+
+  // Hide Remove buttons temporarily
+  removeButtons.forEach(btn => btn.style.display = 'none');
+
+  html2pdf().set({
+    margin: 0.5,
+    filename: 'resume.pdf',
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+    html2canvas: { scale: 2, scrollY: 0 }
+  }).from(resumeDiv).save().then(() => {
+    // Restore Remove buttons after PDF is saved
+    removeButtons.forEach(btn => btn.style.display = 'inline-block');
+  });
+}
+
+</script>
+
+</body>
+</html>

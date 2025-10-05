@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Resume</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  section { page-break-inside: avoid; }
+</style>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+
+  <!-- Form Section -->
+  <div class="lg:w-1/3 bg-white shadow-lg rounded-lg p-6 sticky top-6 h-[calc(100vh-48px)] overflow-auto">
+    <h2 class="text-2xl font-bold mb-4 text-blue-600">Fill Your Details</h2>
+    
+    <div class="space-y-3">
+      <label class="block text-gray-700">Profile Picture</label>
+      <input type="file" id="profilePicInput" class="w-full p-2 border rounded" accept="image/*"/>
+
+      <input type="text" id="nameInput" placeholder="Full Name" class="w-full p-2 border rounded"/>
+      <input type="email" id="emailInput" placeholder="Email" class="w-full p-2 border rounded"/>
+      <input type="text" id="phoneInput" placeholder="Phone" class="w-full p-2 border rounded"/>
+      <input type="text" id="linkedinInput" placeholder="LinkedIn URL" class="w-full p-2 border rounded"/>
+      <input type="text" id="githubInput" placeholder="GitHub URL" class="w-full p-2 border rounded"/>
+
+      <textarea id="summaryInput" placeholder="Professional Summary" class="w-full p-2 border rounded"></textarea>
+      <textarea id="educationInput" placeholder="Education Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="experienceInput" placeholder="Experience Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="projectsInput" placeholder="Projects Details" class="w-full p-2 border rounded"></textarea>
+      <textarea id="skillsInput" placeholder="Skills" class="w-full p-2 border rounded"></textarea>
+      <textarea id="achievementsInput" placeholder="Achievements / Certifications" class="w-full p-2 border rounded"></textarea>
+      <textarea id="languagesInput" placeholder="Languages" class="w-full p-2 border rounded"></textarea>
+      <textarea id="hobbiesInput" placeholder="Hobbies / Interests" class="w-full p-2 border rounded"></textarea>
+      <textarea id="referencesInput" placeholder="References" class="w-full p-2 border rounded"></textarea>
+
+      <!-- Add Section -->
+      <input type="text" id="newSectionTitle" placeholder="New Section Title" class="w-full p-2 border rounded mt-4"/>
+      <textarea id="newSectionContent" placeholder="New Section Content" class="w-full p-2 border rounded"></textarea>
+      <button onclick="addNewSection()" class="mt-2 w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500">Add Section</button>
+    </div>
+  </div>
+
+  <!-- Resume Preview Section -->
+  <div class="lg:w-2/3 bg-white shadow-lg rounded-lg p-8 overflow-auto relative">
+    <button id="downloadBtn" class="absolute right-6 top-6 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition">Download PDF</button>
+
+    <div id="resume">
+
+      <!-- Header with Profile Pic -->
+      <div class="flex items-center gap-6 border-b pb-6">
+        <img src="https://via.placeholder.com/120" id="profilePicOutput" class="w-28 h-28 rounded-full object-cover border-2 border-blue-600"/>
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800" id="nameOutput">Michael Smith</h1>
+          <p class="text-gray-600">
+            <span id="emailOutput">michael.smith@example.com</span> | 
+            <span id="phoneOutput">+91 9876543211</span>
+          </p>
+          <p class="text-blue-600 font-medium">
+            <a href="#" id="linkedinOutput">linkedin.com/in/michaelsmith</a> | 
+            <a href="#" id="githubOutput">github.com/michaelsmith</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Pre-existing Sections -->
+      <section class="mt-6" id="summarySection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Professional Summary</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="summaryOutput">Corporate Software Engineer with 3 years experience in developing enterprise-level applications. Strong expertise in Node.js, React, PostgreSQL, and AWS cloud services. Excellent communication and teamwork skills.</p>
+      </section>
+
+      <section class="mt-6" id="educationSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Education</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <ul class="list-disc pl-5 text-gray-700 mt-2" id="educationOutput">
+          <li>MBA in Information Systems - XYZ Business School (2021-2023), GPA: 9.1/10</li>
+          <li>B.Tech in Computer Science - ABC University (2016-2020), GPA: 9.0/10</li>
+        </ul>
+      </section>
+
+      <section class="mt-6" id="experienceSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Experience</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <div class="mt-2" id="experienceOutput">
+          <p>Software Engineer – DEF Tech (Aug 2021 – Present)</p>
+          <p>Intern – GHI Solutions (Jan 2021 – Jun 2021)</p>
+        </div>
+      </section>
+
+      <section class="mt-6" id="projectsSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Projects</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <div class="mt-2" id="projectsOutput">
+          <p>Enterprise Dashboard App – Internal company dashboard with analytics.</p>
+          <p>Client Management System – CRM tool for client tracking.</p>
+          <p>Task Automation Scripts – Scripts to automate repetitive tasks.</p>
+        </div>
+      </section>
+
+      <section class="mt-6" id="skillsSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Skills</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="skillsOutput">JavaScript, React, Node.js, Express.js, PostgreSQL, AWS, Docker, Git, HTML, CSS, REST APIs, Agile Methodology</p>
+      </section>
+
+      <section class="mt-6" id="achievementsSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Achievements & Certifications</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="achievementsOutput">Certified AWS Solutions Architect – Associate, Employee of the Month – DEF Tech, 1st Place Hackathon – XYZ University</p>
+      </section>
+
+      <section class="mt-6" id="languagesSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Languages</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="languagesOutput">English (Fluent), Spanish (Intermediate), Hindi (Native)</p>
+      </section>
+
+      <section class="mt-6" id="hobbiesSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">Hobbies & Interests</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="hobbiesOutput">Reading corporate blogs, Traveling, Tennis, Photography, Volunteering</p>
+      </section>
+
+      <section class="mt-6" id="referencesSection">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">References</h2>
+          <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+        </div>
+        <p class="text-gray-700 mt-2" id="referencesOutput">Available upon request</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const resumeDiv = document.getElementById('resume');
+
+// Live Preview
+const inputs = [
+  "nameInput","emailInput","phoneInput","linkedinInput","githubInput","summaryInput",
+  "educationInput","experienceInput","projectsInput","skillsInput","achievementsInput",
+  "languagesInput","hobbiesInput","referencesInput"
+];
+
+inputs.forEach(id=>{
+  const input = document.getElementById(id);
+  input.addEventListener("input", ()=>{
+    const outputId = id.replace("Input","Output");
+    const output = document.getElementById(outputId);
+    if(["educationOutput","experienceOutput","projectsOutput","achievementsOutput"].includes(outputId)){
+      output.innerHTML = input.value ? input.value.replace(/\n/g,"<br>") : output.innerHTML;
+    } else {
+      output.innerText = input.value || output.innerText;
+    }
+  });
+});
+
+// Profile Pic Upload
+const profileInput = document.getElementById("profilePicInput");
+const profileOutput = document.getElementById("profilePicOutput");
+profileInput.addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = () => profileOutput.src = reader.result;
+    reader.readAsDataURL(file);
+  }
+});
+
+// Dynamic Add/Remove Sections
+function attachRemoveButtons(){
+  const removeButtons = document.querySelectorAll('.remove-btn');
+  removeButtons.forEach(btn=>{
+    btn.onclick = ()=>{
+      const section = btn.closest('section');
+      if(section) section.style.display='none';
+    };
+  });
+}
+attachRemoveButtons();
+
+function addNewSection(){
+  const title = document.getElementById('newSectionTitle').value.trim();
+  const content = document.getElementById('newSectionContent').value.trim();
+  if(!title || !content) return alert('Enter both title and content');
+
+  const section = document.createElement('section');
+  section.className = 'mt-6';
+  section.innerHTML = `
+    <div class="flex justify-between items-center">
+      <h2 class="text-xl font-semibold text-blue-600 border-b pb-1">${title}</h2>
+      <span class="remove-btn text-red-500 hover:text-red-700 text-sm">Remove</span>
+    </div>
+    <div class="mt-2">${content.replace(/\n/g,"<br>")}</div>
+  `;
+  resumeDiv.appendChild(section);
+  attachRemoveButtons();
+
+  document.getElementById('newSectionTitle').value='';
+  document.getElementById('newSectionContent').value='';
+}
+
+// PDF Download hides remove buttons
+document.getElementById("downloadBtn").addEventListener("click", ()=>{
+  const removeButtons = document.querySelectorAll('.remove-btn');
+  removeButtons.forEach(btn=> btn.style.display='none');
+
+  html2pdf().set({
+    margin:0.5,
+    filename:'corporate_resume.pdf',
+    pagebreak:{mode:['avoid-all','css','legacy']},
+    html2canvas:{scale:2, scrollY:0}
+  }).from(resumeDiv).save().then(()=>{
+    removeButtons.forEach(btn=> btn.style.display='inline-block');
+  });
+});
+</script>
+
+</body>
+</html>
+
